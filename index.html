@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-to-Blog POC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Configuration Modal -->
+        <div id="config-modal" class="modal">
+            <div class="modal-content">
+                <h2>Configuration required</h2>
+                <p>Please provide your API credentials to use the application. These are stored locally and are never
+                    sent to any servers other than the API endpoints themselves.</p>
+
+                <div class="form-group">
+                    <label for="openai-key">OpenAI API Key (starts with sk-)</label>
+                    <input type="password" id="openai-key" placeholder="sk-...">
+                </div>
+
+                <div class="form-group">
+                    <label for="github-pat">GitHub PAT</label>
+                    <input type="password" id="github-pat" placeholder="ghp_...">
+                </div>
+
+                <div class="form-group">
+                    <label for="github-owner">GitHub Repository Owner</label>
+                    <input type="text" id="github-owner" placeholder="e.g. your-username">
+                </div>
+
+                <div class="form-group">
+                    <label for="github-repo">GitHub Repository Name</label>
+                    <input type="text" id="github-repo" placeholder="e.g. voice-to-blog">
+                </div>
+
+                <button id="save-config-btn" class="btn primary">Save Configuration</button>
+            </div>
+        </div>
+
+        <header>
+            <h1>Voice-to-Blog Logger</h1>
+            <p>Record your voice to transcribe, structure, and publish directly as a Markdown post.</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <button id="record-btn" class="btn primary">Start Recording</button>
+                <button id="stop-btn" class="btn danger" disabled>Stop & Publish</button>
+            </div>
+
+            <div class="status-container">
+                <label for="status-log">Activity Log</label>
+                <textarea id="status-log" readonly placeholder="Waiting to start..."></textarea>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
